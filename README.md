@@ -24,6 +24,11 @@ The OpenStack dashboard, opened through the virtual IP, with one instance, one H
 
 ![OpenStack dashboard overview showing one running instance, one router and one floating IP](screenshots/14-dashboard-overview.png)
 
+The instance kept running through the crash of run 3. The picture was taken about half an hour later, and its age of
+54 minutes shows it is still the same instance:
+
+![demo-vm, Active and Running, with its internal and floating addresses](screenshots/15-dashboard-instances.png)
+
 ## Architecture
 
 ```mermaid
@@ -47,6 +52,10 @@ flowchart TB
 | Database | Galera, three copies, works while a majority can reach each other |
 | Messages between services | RabbitMQ cluster with three members |
 | Instance network | HA router: one active copy, two on standby |
+
+The instance network. The router is drawn once, but it has a copy on every controller:
+
+![Network topology: external network, router, demo-net and demo-vm](screenshots/17-network-topology.png)
 
 ## What happens when a controller dies
 

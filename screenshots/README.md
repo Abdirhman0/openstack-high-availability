@@ -18,7 +18,9 @@
 | `12b-ping-floating-ip.png` | Laptop reaching the instance |
 | `13-failover-run3.png` | Result of run 3 |
 | `14-dashboard-overview.png` | OpenStack dashboard through the virtual IP |
+| `15-dashboard-instances.png` | demo-vm active, with both addresses |
 | `16-vmware-four-nodes.png` | The four nodes in VMware (suspended) |
+| `17-network-topology.png` | External network, router, demo-net and demo-vm |
 | `18-sleepy-ping.png` | 83 pings to the wrong address |
 
 The text of the other steps is in [`results/evidence.md`](../results/evidence.md).
