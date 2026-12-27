@@ -12,6 +12,8 @@ It was built with kolla-ansible 2026.1 on one laptop, then tested by cutting the
 | Last Nova API failure ends | **41.5 s** | 28.6 to 60.7 s |
 | Connection to a running instance is lost (one run) | **about 7 s** | |
 
+![Timeline of run 3: the instance was unreachable for about 7 seconds, Keystone was down for about 17 and Nova for about 22, with a few late failures up to 61 seconds](results/run3-timeline.png)
+
 After all three runs, the crashed controller rejoined the cluster by itself once it was switched on again.
 This is not zero downtime. Details and caveats: [results/failover-runs.md](results/failover-runs.md).
 
@@ -39,6 +41,18 @@ flowchart TB
 | Messages between services | RabbitMQ cluster with three members |
 | Instance network | HA router: one active copy, two on standby |
 
+## What happens when a controller dies
+
+1. The controller holding the virtual IP loses power.
+2. Keepalived on the other controllers stops hearing from it, and one of them takes over the address.
+3. A standby copy of the router becomes active, so instances are reachable again.
+4. Galera and RabbitMQ drop the dead member and continue with two of three, which is still a majority.
+5. HAProxy notices the failed health checks and stops sending requests to the dead controller.
+6. When the controller is switched on again, it catches up and rejoins as a standby.
+
+**Why three controllers and not two?** The database only works while a majority of its members is alive.
+Two of three is a majority. One of two is not, so a two-controller cloud would stop at the first crash.
+
 ## Nodes
 
 | Node | Address | Role |
@@ -60,6 +74,14 @@ Each node is a VMware VM with 4 vCPUs, 6 GB RAM and a 40 GB disk, running Ubuntu
 | [`scripts/failover-test.sh`](scripts/failover-test.sh) | **Powers off** the controller holding the VIP and measures recovery. Lab use only |
 
 The failover script stops without touching anything if the cluster is not healthy first.
+
+The result of run 3:
+
+![Terminal output of the failover test: VIP moved from ctl3 to ctl2 after 4.2 seconds](screenshots/13-failover-run3.png)
+
+A laptop outside the cloud reaching the instance through the HA router:
+
+![Four of four pings answered by the instance](screenshots/12b-ping-floating-ip.png)
 
 ## Known limits
 

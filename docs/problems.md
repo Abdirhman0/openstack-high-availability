@@ -11,6 +11,10 @@
 | Nova services down on ctl2 and ctl3 after a suspend | They did not come back after the VMs were resumed. Their last heartbeat was at the suspend | Restarted `nova_scheduler` and `nova_conductor` |
 | compute1 crashed when the first instance started | VMware stopped with `unrecoverable error (vcpu-2)`, 44 s after the instance was created. Most likely nested hardware virtualization | Switched Nova from KVM to QEMU. The same instance then ran without a crash |
 
+The crash of compute1:
+
+![VMware Workstation unrecoverable error on compute1](../screenshots/10-compute1-crash.png)
+
 ## Mistakes in our own measurements
 
 - The full test first reported `PASS` for a controller that was powered off, because "could not connect" was counted
