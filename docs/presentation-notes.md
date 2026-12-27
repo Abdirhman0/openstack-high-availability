@@ -6,7 +6,7 @@ Suggested order, one idea per slide:
 2. **The design.** Three controllers behind one address (the diagram in the README).
 3. **Why three and not two.** The database needs a majority. Two of three is a majority, one of two is not.
 4. **What takes over.** Keepalived moves the address, HAProxy spreads requests, Galera and RabbitMQ keep copies, the router has two standbys.
-5. **The test.** Cut the power of the controller that holds the address, and measure.
+5. **The test.** Power off the controller that holds the address without warning, and measure.
 6. **The result.** Address moved in about 5 s. The instance was unreachable for about 7 s. In run 3 the Keystone API was down for about 17 s and the Nova API for about 22 s. Across the three runs, the last failure ended 28 to 61 s after the crash.
 7. **It heals itself.** After each of the three crashes, the controller rejoined without manual repair. In run 1 it took about 3 minutes.
 8. **Problems and fixes.** Best story: the compute node crash and how it was traced.

@@ -136,3 +136,17 @@ VIP on: ctl3
 After run 3 the router was active on ctl2, one of the former standbys, and ctl3 was back as a standby:
 
 ![Router active on ctl2, standby on ctl1 and ctl3](../screenshots/12-router-ha.png)
+
+## compute1 crash
+
+The instance was created at 05:03:50 UTC and VMware stopped compute1 at 05:04:34 UTC, 44 s later:
+
+```
+created      2026-12-27T05:03:50Z
+task_state   spawning
+status       BUILD
+
+2026-12-27T05:04:34.856Z  [msg.panic.requestSupport.vmSupport.windowsOrLinux]
+```
+
+After the switch to QEMU, a new instance with the same name, image, flavor and network started and answered ping.

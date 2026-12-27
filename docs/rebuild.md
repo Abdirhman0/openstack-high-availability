@@ -51,7 +51,10 @@
    $O server add floating ip demo-vm $FIP; echo $FIP
    ```
 
-8. Ping that address from the laptop and run `~/failover-test.sh`. It powers off a controller. Switch that VM on again
+8. Ping that address from the laptop and run `~/failover-test.sh`. It powers off a controller.
+   The script stops if the VIP is on ctl1. In that case run `sudo docker restart keepalived` on ctl1 and check `~/health.sh`
+   again. To repeat our ping result, the active router must be on the same controller as the VIP. Check it with
+   `$O network agent list --router demo-router --long`. Switch that VM on again
    in VMware afterwards, and wait for `~/health.sh` to show full numbers before the next run.
 
 If all three controllers were shut down together, the database does not start by itself. Run

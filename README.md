@@ -1,6 +1,6 @@
 # High Availability in OpenStack
 
-A four-node OpenStack cloud that recovers by itself when a controller dies.
+A four-node OpenStack cloud that recovered by itself all three times we crashed the active controller.
 It was built with kolla-ansible 2026.1 on one laptop, then tested by powering off live controllers without warning.
 
 ## Results
@@ -46,7 +46,7 @@ flowchart TB
 
 ## What happens when a controller dies
 
-1. The controller holding the virtual IP loses power.
+1. The controller holding the virtual IP is powered off without warning.
 2. Keepalived on the other controllers stops hearing from it, and one of them takes over the address.
 3. A standby copy of the router becomes active, so instances are reachable again.
 4. Galera and RabbitMQ drop the dead member and continue with two of three, which is still a majority.
@@ -80,7 +80,7 @@ Each node is a VMware VM with 4 vCPUs, 6 GB RAM and a 40 GB disk, running Ubuntu
 
 The failover script stops without touching anything if the cluster is not healthy first.
 
-The full test after all three crashes:
+The full test after all three crashes (the blank lines are Enter key presses while it was running):
 
 ![17 checks passed, 0 failed](screenshots/11-full-test.png)
 
