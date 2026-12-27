@@ -1,0 +1,88 @@
+# High Availability in OpenStack
+
+A four-node OpenStack cloud that keeps working when a controller loses power.
+It was built with kolla-ansible 2026.1 on one laptop, then tested by cutting the power of live controllers.
+
+## Results
+
+| Measured over three crashes | Average | Range |
+|---|---|---|
+| Virtual IP moves to another controller | **4.8 s** | 4.2 to 5.1 s |
+| Last Keystone (login) failure ends | **31.0 s** | 27.9 to 33.1 s |
+| Last Nova API failure ends | **41.5 s** | 28.6 to 60.7 s |
+| Connection to a running instance is lost (one run) | **about 7 s** | |
+
+In the runs so far, the crashed controller rejoined the cluster by itself after it was switched on again.
+This is not zero downtime. Details and caveats: [results/failover-runs.md](results/failover-runs.md).
+
+## Architecture
+
+```mermaid
+flowchart TB
+    U[Users and API clients] --> VIP["Virtual IP 192.168.83.100<br/>Keepalived"]
+    VIP --> C1 & C2 & C3
+    subgraph Controllers
+        C1["ctl1 .11<br/>HAProxy, APIs, router"]
+        C2["ctl2 .12<br/>HAProxy, APIs, router"]
+        C3["ctl3 .13<br/>HAProxy, APIs, router"]
+    end
+    C1 & C2 & C3 --- DB[("MariaDB Galera<br/>a copy on each controller")]
+    C1 & C2 & C3 --- MQ[("RabbitMQ<br/>a member on each controller")]
+    Controllers --> CP["compute1 .21<br/>runs the instances"]
+```
+
+| Part | How it stays available |
+|---|---|
+| Entry point | Keepalived keeps one virtual IP on a living controller |
+| APIs and dashboard | HAProxy spreads requests over the three controllers |
+| Database | Galera, three copies, works while two of three are alive |
+| Messages between services | RabbitMQ cluster with three members |
+| Instance network | HA router: one active copy, two on standby |
+
+## Nodes
+
+| Node | Address | Role |
+|---|---|---|
+| ctl1 | 192.168.83.11 | Controller, also runs the deployment |
+| ctl2 | 192.168.83.12 | Controller |
+| ctl3 | 192.168.83.13 | Controller |
+| compute1 | 192.168.83.21 | Compute |
+| Virtual IP | 192.168.83.100 | On one controller at a time |
+
+Each node is a VMware VM with 4 vCPUs, 6 GB RAM and a 40 GB disk, running Ubuntu Server 24.04.
+
+## Tests
+
+| Script | What it does |
+|---|---|
+| [`scripts/health.sh`](scripts/health.sh) | Shows the VIP holder, cluster sizes and live services |
+| [`scripts/full-test.sh`](scripts/full-test.sh) | 17 checks, including starting a real instance and pinging it |
+| [`scripts/failover-test.sh`](scripts/failover-test.sh) | **Powers off** the controller holding the VIP and measures recovery. Lab use only |
+
+The failover script stops without touching anything if the cluster is not healthy first.
+
+## Known limits
+
+- All nodes run on one laptop, so the laptop itself is a single point of failure.
+- There is one compute node. If it fails, its instances stop.
+- The image service (Glance) runs only on ctl1, because images are stored on its local disk.
+- Instances use QEMU emulation, which is slower than hardware virtualization.
+- The nodes have 6 GB RAM. Kolla recommends 8 GB.
+- The images are kolla's public test images, not production builds.
+
+## Future work
+
+Tune HAProxy and compare before and after, power off two controllers to show the majority limit,
+test single-service and network failures, restart crashed instances with Masakari, and add shared storage with Ceph.
+
+## Contents
+
+- [docs/rebuild.md](docs/rebuild.md): how to build it again
+- [docs/problems.md](docs/problems.md): what went wrong and how it was fixed
+- [docs/presentation-notes.md](docs/presentation-notes.md): notes for the slides
+- [results/evidence.md](results/evidence.md): command output
+- [config/](config): the settings used
+
+## Team
+
+Class project by a team of four. Build and testing: [@Abdirhman0](https://github.com/Abdirhman0).

@@ -1,0 +1,12 @@
+---
+# Only the settings changed from kolla-ansible's defaults (stable/2026.1).
+# Append these to /etc/kolla/globals.yml.
+kolla_base_distro: "ubuntu"
+kolla_internal_vip_address: "192.168.83.100"
+network_interface: "ens33"            # management network (NAT)
+neutron_external_interface: "ens34"   # external network, no IP on the host
+enable_haproxy: "yes"
+enable_keepalived: "yes"
+enable_heat: "no"                     # not needed, saves memory
+nova_compute_virt_type: "qemu"        # kvm crashed the nested VM, see docs/problems.md
+enable_neutron_agent_ha: "yes"        # routers get a copy on every controller

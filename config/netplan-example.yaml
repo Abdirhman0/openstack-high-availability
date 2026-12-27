@@ -1,0 +1,14 @@
+# /etc/netplan/50-cloud-init.yaml on ctl1. Change the address on each node.
+network:
+  version: 2
+  ethernets:
+    ens33:
+      addresses: [192.168.83.11/24]
+      routes:
+        - to: default
+          via: 192.168.83.2
+      nameservers:
+        addresses: [8.8.8.8, 192.168.83.2]
+    ens34:
+      dhcp4: false
+      optional: true   # without this, boot waits for an address that never comes

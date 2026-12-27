@@ -1,0 +1,8 @@
+# Never commit credentials
+passwords.yml
+*openrc*
+clouds.yaml
+*.pem
+*.key
+id_*
+*.log
