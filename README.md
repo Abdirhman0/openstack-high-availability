@@ -12,7 +12,7 @@ It was built with kolla-ansible 2026.1 on one laptop, then tested by cutting the
 | Last Nova API failure ends | **41.5 s** | 28.6 to 60.7 s |
 | Connection to a running instance is lost (one run) | **about 7 s** | |
 
-After runs 1 and 2, the crashed controller rejoined the cluster by itself once it was switched on again.
+After all three runs, the crashed controller rejoined the cluster by itself once it was switched on again.
 This is not zero downtime. Details and caveats: [results/failover-runs.md](results/failover-runs.md).
 
 ## Architecture

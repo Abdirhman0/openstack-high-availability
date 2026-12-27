@@ -7,8 +7,8 @@ Suggested order, one idea per slide:
 3. **Why three and not two.** The database needs a majority. Two of three is a majority, one of two is not.
 4. **What takes over.** Keepalived moves the address, HAProxy spreads requests, Galera and RabbitMQ keep copies, the router has two standbys.
 5. **The test.** Cut the power of the controller that holds the address, and measure.
-6. **The result.** Address moved in about 5 s. The instance was unreachable for about 7 s. The APIs needed 28 to 61 s to settle.
-7. **It heals itself.** ctl3 rejoined within about 3 minutes of being switched on.
+6. **The result.** Address moved in about 5 s. The instance was unreachable for about 7 s. The APIs were fully down for about 20 s, and the last failed request came 28 to 61 s after the crash.
+7. **It heals itself.** After each of the three crashes, the controller rejoined without manual repair. In run 1 it took about 3 minutes.
 8. **Problems and fixes.** Best story: the compute node crash and how it was traced.
 9. **Limits.** One laptop, one compute node, images only on ctl1.
 10. **Conclusion.** High availability is not zero downtime. It is a short outage that repairs itself.

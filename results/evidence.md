@@ -43,6 +43,16 @@ Nova services up: 7 of 7
 Network agents alive: 13 of 13
 ```
 
+## Health after ctl3 was powered on again (after run 3)
+
+```
+VIP on: ctl2
+Galera size: 3 of 3
+RabbitMQ nodes: 3 of 3
+Nova services up: 7 of 7
+Network agents alive: 13 of 13
+```
+
 ## Full test
 
 ```

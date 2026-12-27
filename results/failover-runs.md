@@ -21,9 +21,18 @@ Times are UTC, 27 December 2026.
   It is not continuous downtime: some requests succeed in between.
 - Do not quote the failed-request percentage. A failed request takes up to 2 s and a good one
   takes milliseconds, so the percentage makes the outage look smaller than it was.
-- In run 1, every Keystone probe failed from 04:46:28 to about 04:46:48, roughly 20 s of real outage.
+- The continuous outage, when every probe failed, is shorter. After it, single requests still failed now and then.
+
+  | Continuous outage | Run 1 | Run 3 |
+  |---|---|---|
+  | Keystone | about 20 s | about 17 s |
+  | Nova API | on and off, no single block | about 22 s |
+
+  The probe times of run 2 were not reviewed.
 - Before run 3 the setup changed: router HA was switched on, Nova moved from KVM to QEMU, and one
-  instance was running. The cause of the slower Nova recovery in run 3 is not known yet.
+  instance was running.
+- Nova's 60.7 s in run 3 is not a 60 s outage. It failed for about 22 s, then five single requests took longer than
+  the 2 s limit, the last at 05:42:06. The cause of those late ones is not known yet.
 - Three runs show a range, not a statistic.
 
 ## Run 1: failed probes
@@ -31,6 +40,14 @@ Times are UTC, 27 December 2026.
 ```
 Keystone: 04:46:28 04:46:31 04:46:33 04:46:36 04:46:38 04:46:41 04:46:43 04:46:46 04:46:50 04:46:53 04:46:58
 Nova:     04:46:29 04:46:34 04:46:38 04:46:43 04:46:46 04:46:49 04:46:53
+```
+
+## Run 3: failed probes
+
+```
+Keystone: 05:41:09 05:41:11 05:41:14 05:41:16 05:41:19 05:41:21 05:41:24 05:41:29 05:41:37
+Nova:     05:41:08 05:41:11 05:41:13 05:41:16 05:41:18 05:41:21 05:41:23 05:41:26 05:41:28
+          05:41:32 05:41:37 05:41:50 05:41:57 05:42:06
 ```
 
 ## Run 3: instance ping from outside the cloud
