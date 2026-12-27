@@ -1,7 +1,10 @@
 # Failover runs (before tuning)
 
-Each run cuts the power of the controller holding the VIP, without a clean shutdown.
-Two probes call the APIs through the VIP every 0.5 s with a 2 s timeout.
+Each run powers off the controller holding the VIP immediately, through the kernel (SysRq `o`), without stopping any
+service first. This is close to a power cut, but not identical.
+Two probes on ctl1 call the APIs through the VIP, 0.5 s after the previous answer, with a 2 s timeout.
+The Keystone probe reads the public version page (`/v3`). It shows that the API answers, not that a login works.
+The Nova probe lists servers with a login token. Only the ping in run 3 came from outside the cloud.
 Times are UTC, 27 December 2026.
 
 | | Run 1 | Run 2 | Run 3 | Average |
@@ -28,7 +31,7 @@ Times are UTC, 27 December 2026.
   | Keystone | about 20 s | about 17 s |
   | Nova API | on and off, no single block | about 22 s |
 
-  The probe times of run 2 were not reviewed.
+  The single failure times of run 2 are not in this repo yet.
 - Before run 3 the setup changed: router HA was switched on, Nova moved from KVM to QEMU, and one
   instance was running.
 - Nova's 60.7 s in run 3 is not a 60 s outage. It failed for about 22 s, then five single requests took longer than
@@ -52,7 +55,7 @@ Nova:     05:41:08 05:41:11 05:41:13 05:41:16 05:41:18 05:41:21 05:41:23 05:41:2
 
 ## Run 3: instance ping from outside the cloud
 
-The VIP and the active router were both on ctl3, so one crash hit both. `run3-ping.txt` has all 444 pings.
+The VIP and the active router were both on ctl3, checked just before the run, so one crash hit both. `run3-ping.txt` has all 444 pings.
 
 ```
 08:41:08 OK

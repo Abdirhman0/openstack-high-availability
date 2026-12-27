@@ -1,18 +1,21 @@
 # High Availability in OpenStack
 
-A four-node OpenStack cloud that keeps working when a controller loses power.
-It was built with kolla-ansible 2026.1 on one laptop, then tested by cutting the power of live controllers.
+A four-node OpenStack cloud that recovers by itself when a controller dies.
+It was built with kolla-ansible 2026.1 on one laptop, then tested by powering off live controllers without warning.
 
 ## Results
 
 | Measured over three crashes | Average | Range |
 |---|---|---|
 | Virtual IP moves to another controller | **4.8 s** | 4.2 to 5.1 s |
-| Last Keystone (login) failure ends | **31.0 s** | 27.9 to 33.1 s |
+| Last Keystone API failure ends | **31.0 s** | 27.9 to 33.1 s |
 | Last Nova API failure ends | **41.5 s** | 28.6 to 60.7 s |
-| Connection to a running instance is lost (one run) | **about 7 s** | |
+| Instance does not answer ping (one run) | **about 7 s** | |
 
 ![Timeline of run 3: the instance was unreachable for about 7 seconds, Keystone was down for about 17 and Nova for about 22, with a few late failures up to 61 seconds](results/run3-timeline.png)
+
+Bars are accurate to about one second. Each failed API request is drawn as 2 s, the time limit of the probe.
+Run 3 used a slightly different setup (router HA on, QEMU, one instance running), so the averages are a rough guide.
 
 After all three runs, the crashed controller rejoined the cluster by itself once it was switched on again.
 This is not zero downtime. Details and caveats: [results/failover-runs.md](results/failover-runs.md).
@@ -37,7 +40,7 @@ flowchart TB
 |---|---|
 | Entry point | Keepalived keeps one virtual IP on a living controller |
 | APIs and dashboard | HAProxy spreads requests over the three controllers |
-| Database | Galera, three copies, works while two of three are alive |
+| Database | Galera, three copies, works while a majority can reach each other |
 | Messages between services | RabbitMQ cluster with three members |
 | Instance network | HA router: one active copy, two on standby |
 
@@ -88,6 +91,7 @@ A laptop outside the cloud reaching the instance through the HA router:
 ## Known limits
 
 - All nodes run on one laptop, so the laptop itself is a single point of failure.
+- Only ctl2 and ctl3 were crashed. ctl1 runs the tests and the only image service, so losing it is untested and may be worse.
 - There is one compute node. If it fails, its instances stop.
 - The image service (Glance) runs only on ctl1, because images are stored on its local disk.
 - Instances use QEMU emulation, which is slower than hardware virtualization.

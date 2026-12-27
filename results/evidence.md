@@ -36,12 +36,13 @@ Network agents alive: 9 of 13
 ## APIs with ctl2 powered off
 
 All API checks and the dashboard still passed through the virtual IP. The cluster checks fail as expected, because
-one of three members is missing. `PASS Containers on ctl2` is a false pass from an early version of the script,
+one of three members is missing. ctl1 and ctl3 also each reported one container that was not healthy. We did not record
+which one. `PASS Containers on ctl2` is a false pass from an early version of the script,
 fixed since (see [problems.md](../docs/problems.md)).
 
 ![Full test with ctl2 off: every API check passes](../screenshots/07-apis-with-ctl2-off.png)
 
-## Health after ctl3 was powered on again (3 minutes uptime, no manual repair)
+## Health after ctl3 was powered on again (after run 1, 3 minutes uptime, no manual repair)
 
 ```
 VIP on: ctl2
@@ -51,7 +52,22 @@ Nova services up: 7 of 7
 Network agents alive: 13 of 13
 ```
 
+## Health after ctl2 was powered on again (after run 2)
+
+ctl2 was back in both clusters. The missing Nova service and network agent belonged to compute1, which had crashed for
+another reason (see [problems.md](../docs/problems.md)).
+
+```
+VIP on: ctl3
+Galera size: 3 of 3
+RabbitMQ nodes: 3 of 3
+Nova services up: 6 of 7
+Network agents alive: 12 of 13
+```
+
 ## Health after ctl3 was powered on again (after run 3)
+
+![Cluster health at full numbers](../screenshots/08-full-health.png)
 
 ```
 VIP on: ctl2
@@ -84,10 +100,17 @@ PASS  Instance answers ping (10.10.10.242 from ctl1)
 ===== 17 passed, 0 failed =====
 ```
 
-## Router on all three controllers
+## Router on all three controllers, right after router HA was switched on
 
 | Host | Agent | Alive | HA state |
 |---|---|---|---|
 | ctl1 | L3 agent | yes | active |
 | ctl2 | L3 agent | yes | standby |
 | ctl3 | L3 agent | yes | standby |
+
+Before run 3 the active copy was moved to ctl3, to put it on the same controller as the VIP:
+
+```
+ROUTER active on: ctl3
+VIP on: ctl3
+```

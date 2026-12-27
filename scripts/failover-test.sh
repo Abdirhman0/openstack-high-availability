@@ -10,9 +10,10 @@ case "$OLD" in
   *) echo "STOP: VIP is on '$OLD'. Nothing was powered off."; exit 1 ;;
 esac
 TOKEN=$(~/os-venv/bin/openstack token issue -f value -c id) || { echo "STOP: login failed"; exit 1; }
-if ~/os-venv/bin/openstack compute service list -f value -c State | grep -qv '^up$'; then
-  echo "STOP: a Nova service is down. Nothing was powered off."; exit 1
-fi
+H=$(~/health.sh 2>/dev/null)
+for want in 'Galera size: 3 of 3' 'RabbitMQ nodes: 3 of 3' 'Nova services up: 7 of 7' 'Network agents alive: 13 of 13'; do
+  grep -qxF "$want" <<<"$H" || { echo "STOP: expected '$want'. Nothing was powered off."; exit 1; }
+done
 probe() { while :; do t=$(date +%s.%3N); c=$(curl -s -o /dev/null -m 2 -w '%{http_code}' -H "X-Auth-Token: $TOKEN" "$2"); echo "$t $c"; sleep 0.5; done >> "$D/$1.log"; }
 probe keystone http://$VIP:5000/v3 & P1=$!
 probe nova http://$VIP:8774/v2.1/servers & P2=$!
