@@ -132,3 +132,7 @@ Before run 3 the active copy was moved to ctl3, to put it on the same controller
 ROUTER active on: ctl3
 VIP on: ctl3
 ```
+
+After run 3 the router was active on ctl2, one of the former standbys, and ctl3 was back as a standby:
+
+![Router active on ctl2, standby on ctl1 and ctl3](../screenshots/12-router-ha.png)
