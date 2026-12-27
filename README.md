@@ -20,6 +20,10 @@ Run 3 used a slightly different setup (router HA on, QEMU, one instance running)
 After all three runs, the crashed controller rejoined the cluster by itself once it was switched on again.
 This is not zero downtime. Details and caveats: [results/failover-runs.md](results/failover-runs.md).
 
+The OpenStack dashboard, opened through the virtual IP, with one instance, one HA router and one floating IP in use:
+
+![OpenStack dashboard overview showing one running instance, one router and one floating IP](screenshots/14-dashboard-overview.png)
+
 ## Architecture
 
 ```mermaid
