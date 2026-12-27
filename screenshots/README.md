@@ -15,5 +15,6 @@
 | `14-dashboard-instances` | OpenStack dashboard with demo-vm running | to add |
 | `15-dashboard-topology` | Network topology in the dashboard | to add |
 | `16-vmware-four-nodes.png` | The four nodes in VMware (suspended) | added |
+| `18-sleepy-ping.png` | 83 pings to the wrong address | added |
 
 The text of the other steps is in [`results/evidence.md`](../results/evidence.md).

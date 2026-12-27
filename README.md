@@ -94,6 +94,22 @@ A laptop outside the cloud reaching the instance through the HA router:
 - The nodes have 6 GB RAM. Kolla recommends 8 GB.
 - The images are kolla's public test images, not production builds.
 
+## Things I did while half asleep
+
+High availability protects you from dead servers. It does not protect you from yourself at 9 p.m.
+
+- **I pinged the wrong planet.** I typed `129.168.83.2` instead of `192.168.83.2`, then patiently watched it for 84 seconds.
+  83 packets sent, 0 received. The network was fine. I was not.
+
+  ![83 packets sent to the wrong address, 100% lost](screenshots/18-sleepy-ping.png)
+
+- **I debugged servers that were switched off.** ctl1 could not reach any of the other nodes. The root cause, after careful
+  analysis: I had not turned them on.
+- **I pressed Ctrl+C on a perfectly healthy install** because it had been quiet for a minute. It was busy. I was impatient.
+- **I uninstalled a game to make room for a cloud.** The cloud now has three controllers. I have no game.
+
+Lesson learned: three controllers, one tired operator. The operator is the real single point of failure.
+
 ## Future work
 
 Tune HAProxy and compare before and after, power off two controllers to show the majority limit,
