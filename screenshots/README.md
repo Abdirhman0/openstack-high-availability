@@ -1,11 +1,16 @@
 # Screenshots
 
 | File | Shows |
-|---|---|---|
+|---|---|
 | `01-slow-boot.png` | Boot waiting for an address on ens34 |
 | `02-clone-new-identity.png` | ctl3 before and after the clone fix |
+| `03-virtual-ip.png` | The virtual IP on exactly one controller |
+| `04-database-cluster.png` | Galera with three members, Synced |
+| `05-rabbitmq-cluster.png` | RabbitMQ with three running nodes |
+| `06-nova-services.png` | Nova services, all up |
 | `07-apis-with-ctl2-off.png` | APIs still answering with ctl2 off |
 | `08-full-health.png` | Cluster health at full numbers after run 3 |
+| `09-network-agents.png` | All 13 network agents alive |
 | `10-compute1-crash.png` | VMware error when the first instance started |
 | `11b-qemu-fix-and-health.png` | QEMU switch and full cluster health |
 | `12b-ping-floating-ip.png` | Laptop reaching the instance |

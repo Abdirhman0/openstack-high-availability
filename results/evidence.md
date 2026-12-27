@@ -1,5 +1,23 @@
 # Command output
 
+## The healthy cluster, after all three crashes
+
+The virtual IP is on exactly one controller:
+
+![Virtual IP on ctl2 only](../screenshots/03-virtual-ip.png)
+
+The database and the message queue have all three members:
+
+![Galera cluster size 3, Synced](../screenshots/04-database-cluster.png)
+
+![RabbitMQ running on ctl1, ctl2 and ctl3](../screenshots/05-rabbitmq-cluster.png)
+
+Every Nova service and network agent is up:
+
+![Seven Nova services, all up](../screenshots/06-nova-services.png)
+
+![Thirteen network agents, all alive](../screenshots/09-network-agents.png)
+
 ## VIP on exactly one controller, before any failure
 
 ```
