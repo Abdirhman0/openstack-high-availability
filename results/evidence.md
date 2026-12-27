@@ -33,6 +33,14 @@ Nova services up: 5 of 7
 Network agents alive: 9 of 13
 ```
 
+## APIs with ctl2 powered off
+
+All API checks and the dashboard still passed through the virtual IP. The cluster checks fail as expected, because
+one of three members is missing. `PASS Containers on ctl2` is a false pass from an early version of the script,
+fixed since (see [problems.md](../docs/problems.md)).
+
+![Full test with ctl2 off: every API check passes](../screenshots/07-apis-with-ctl2-off.png)
+
 ## Health after ctl3 was powered on again (3 minutes uptime, no manual repair)
 
 ```

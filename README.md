@@ -65,6 +65,8 @@ Two of three is a majority. One of two is not, so a two-controller cloud would s
 
 Each node is a VMware VM with 4 vCPUs, 6 GB RAM and a 40 GB disk, running Ubuntu Server 24.04.
 
+![The four nodes in VMware, suspended, with compute1's hardware settings](screenshots/16-vmware-four-nodes.png)
+
 ## Tests
 
 | Script | What it does |
