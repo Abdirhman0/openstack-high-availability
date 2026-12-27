@@ -12,6 +12,7 @@
 | `08-full-health.png` | Cluster health at full numbers after run 3 |
 | `09-network-agents.png` | All 13 network agents alive |
 | `10-compute1-crash.png` | VMware error when the first instance started |
+| `11-full-test.png` | 17 of 17 checks passed, after all three crashes |
 | `11b-qemu-fix-and-health.png` | QEMU switch and full cluster health |
 | `12-router-ha.png` | Router on three controllers, active on ctl2 after run 3 |
 | `12b-ping-floating-ip.png` | Laptop reaching the instance |

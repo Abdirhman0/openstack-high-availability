@@ -80,6 +80,10 @@ Each node is a VMware VM with 4 vCPUs, 6 GB RAM and a 40 GB disk, running Ubuntu
 
 The failover script stops without touching anything if the cluster is not healthy first.
 
+The full test after all three crashes:
+
+![17 checks passed, 0 failed](screenshots/11-full-test.png)
+
 The result of run 3:
 
 ![Terminal output of the failover test: VIP moved from ctl3 to ctl2 after 4.2 seconds](screenshots/13-failover-run3.png)
